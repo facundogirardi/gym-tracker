@@ -9,7 +9,7 @@ todo en el teléfono y sincroniza cuando vuelve la señal.
 | Backend | Go (`backend/`): API REST, sesiones con cookie, argon2id, Firestore |
 | Web | React + TypeScript (`frontend/`), servida por el mismo backend |
 | Android | Kotlin + Jetpack Compose (`android/`), APK publicado en GitHub Releases |
-| Infra | Cloud Run (1 instancia máx., escala a cero) + Firestore base `gym` |
+| Infra | Cloud Run (1 instancia máx., escala a cero) + Firestore base `gym-tracker` |
 
 ## Funciones
 

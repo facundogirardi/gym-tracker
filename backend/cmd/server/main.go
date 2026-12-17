@@ -6,7 +6,7 @@
 //	STORAGE              local (por defecto) o gcp
 //	DATA_DIR             local: carpeta para la base (./data)
 //	GCP_PROJECT          gcp: proyecto de Firestore
-//	FIRESTORE_DATABASE   gcp: base de Firestore (gym)
+//	FIRESTORE_DATABASE   gcp: base de Firestore (gym-tracker)
 //	ADMIN_USERNAME       crea el primer administrador si no hay usuarios
 //	ADMIN_PASSWORD       contraseña de ese administrador (en GCP, desde Secret Manager)
 //	METRICS_TOKEN        token opcional para /metrics (Prometheus)
@@ -51,7 +51,7 @@ func run(log *slog.Logger) error {
 		if project == "" {
 			return errors.New("STORAGE=gcp requiere GCP_PROJECT")
 		}
-		fs, err := store.NewFirestore(ctx, project, env("FIRESTORE_DATABASE", "gym"))
+		fs, err := store.NewFirestore(ctx, project, env("FIRESTORE_DATABASE", "gym-tracker"))
 		if err != nil {
 			return err
 		}

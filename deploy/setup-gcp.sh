@@ -4,9 +4,9 @@
 #   ./deploy/setup-gcp.sh <PROJECT_ID> [usuario-admin]
 #
 # Pensado para un proyecto compartido (ej. modernization-lab): la app usa su PROPIA base de
-# Firestore ("gym") y su cuenta de runtime solo tiene permiso sobre esa base, no sobre la
+# Firestore ("gym-tracker") y su cuenta de runtime solo tiene permiso sobre esa base, no sobre la
 # (default) que usan otras apps. Crea:
-#   - Firestore (modo nativo) base "gym"
+#   - Firestore (modo nativo) base "gym-tracker"
 #   - Secret Manager con la clave del admin inicial (generada al azar) y el token de /metrics
 #   - Cuenta de runtime con permisos mínimos y despliegue sin claves desde GitHub (WIF)
 set -euo pipefail
@@ -16,7 +16,7 @@ ADMIN=${2:-admin}
 OWNER=${GITHUB_OWNER:-facundogirardi}
 REPO=gym-tracker
 REGION=${REGION:-us-central1}   # capa gratuita de Cloud Run
-DATABASE=${DATABASE:-gym}
+DATABASE=${DATABASE:-gym-tracker}
 AR_REPO=apps
 POOL=github
 PROVIDER=github
